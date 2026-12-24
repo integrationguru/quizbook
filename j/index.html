@@ -2,24 +2,24 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>The Floor</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join The Floor</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<!-- Straight through to the television view of the game. The Apps Script
-     URL is sixty-odd random characters, which nobody can type on a remote. -->
-<meta http-equiv="refresh" content="0; url=https://script.google.com/macros/s/AKfycbwFeOPHaLtXapYW3SleQzutUJWP6aU-DeWtveXpWR7zM_1NNYrSIEESKeoimxm3jhqm/exec">
-<link rel="canonical" href="https://script.google.com/macros/s/AKfycbwFeOPHaLtXapYW3SleQzutUJWP6aU-DeWtveXpWR7zM_1NNYrSIEESKeoimxm3jhqm/exec">
 <style>
-  html,body{height:100%;margin:0}
-  body{background:#0B1A2A;color:#F5C451;display:flex;align-items:center;
-       justify-content:center;font:600 5vw/1.4 system-ui,-apple-system,sans-serif;
-       text-align:center}
-  a{color:#F5C451}
+  html, body { margin: 0; height: 100%; background: #0B1A2A; overflow: hidden; }
+  /* Apps Script prints a disclaimer bar above the frame the game runs in. It
+     sits on script.google.com's own page, so nothing in the game can reach
+     it. Pulling the frame up by the bar's height puts the game back at the
+     top of the screen. Guessing the height low is the safer way to be wrong:
+     a sliver of bar beats a clipped scoreboard. */
+  :root { --bar: 48px; }
+  @media (max-width: 600px) { :root { --bar: 44px; } }
+  #app { position: fixed; left: 0; top: calc(var(--bar) * -1); border: 0;
+         width: 100%; height: calc(100% + var(--bar)); display: block; }
 </style>
 </head>
 <body>
-<p>Joining <strong>The Floor</strong>…<br>
-<a href="https://script.google.com/macros/s/AKfycbwFeOPHaLtXapYW3SleQzutUJWP6aU-DeWtveXpWR7zM_1NNYrSIEESKeoimxm3jhqm/exec">Tap here if nothing happens</a></p>
-<script>location.replace('https://script.google.com/macros/s/AKfycbwFeOPHaLtXapYW3SleQzutUJWP6aU-DeWtveXpWR7zM_1NNYrSIEESKeoimxm3jhqm/exec');</script>
+<iframe id="app" title="Join The Floor" src="https://script.google.com/macros/s/AKfycbwFeOPHaLtXapYW3SleQzutUJWP6aU-DeWtveXpWR7zM_1NNYrSIEESKeoimxm3jhqm/exec"
+  allow="autoplay *; fullscreen *; screen-wake-lock *"></iframe>
 </body>
 </html>
